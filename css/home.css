@@ -1,12 +1,21 @@
 * {
     margin: 0;
     padding: 0;
+    box-sizing: border-box;
+}
+
+img,
+video,
+iframe {
+    max-width: 100%;
+    height: auto;
+    display: block;
 }
 
 body {
     background-color: #0F172A;
-    
-    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    overflow-x: hidden;
+    font-family: 'Trebuchet MS', Arial, sans-serif;
 }
 
 h1 {
@@ -36,25 +45,29 @@ button {
     cursor: pointer;
     transition: all 0.4s ease;
 }
-button:hover{
+
+button:hover {
     background: #1E293B;
     transform: translateY(-3px);
 }
-button a{
+
+button a {
     text-decoration: none;
     color: #1E293B;
 }
-button a:hover{
+
+button a:hover {
     text-decoration: none;
     color: #F8FAFC;
 }
 
-a{
+a {
     text-decoration: none;
     color: #F8FAFC;
 }
-a:hover{
-    color:#F59E0B;
+
+a:hover {
+    color: #F59E0B;
     transform: translateY(-1px);
 }
 
@@ -71,20 +84,24 @@ span {
 
 
 .header-section {
-    height: 590px;
-    width: auto;
+    /* height: 590px; */
+    min-height: 100vh;
+    /* width: auto; */
+    width: 100%;
+    padding-bottom: 50px;
     background: linear-gradient(150deg, #0F172A, #1E293B, #F59E0B);
 }
 
 .navbar {
     width: 100%;
-    height: 100px;
+    min-height: 100px;
     display: grid;
     grid-template-columns: 1fr 1fr 1fr;
-    gap: 200px;
+    gap: 20px;
     justify-content: center;
     align-items: center;
     color: #F8FAFC;
+    padding: 0 20px;
 }
 
 .nav-logo {
@@ -107,26 +124,41 @@ span {
 /* Hero Section */
 
 .hero-section {
-    height: 400px;
+    /* height: 400px; */
+    min-height: 500px;
     display: grid;
-    grid-template-columns: 700px 350px;
+    grid-template-columns: 1.5fr 1fr;
+    /* grid-template-columns: 700px 350px; */
     justify-content: center;
-    gap: 30px;
+    /* gap: 30px; */
+    gap: 40px;
     align-items: center;
     color: #F8FAFC;
+    width: 90%;
+    margin: auto;
 }
 
 
-.hero-section-content{
+.hero-section-content {
     display: flex;
     flex-direction: column;
     gap: 20px;
 }
 
+.hero-img {
+    display: flex;
+    justify-content: center;
+}
+
+.hero-img img {
+    width: 100%;
+    max-width: 400px;
+}
+
 
 /* Featured Section */
-
-.feature-section{
+/* 
+.feature-section {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
     column-gap: 20px;
@@ -134,7 +166,8 @@ span {
     align-items: center;
     padding: 50px 20px 0px 20px;
 }
-.feature-card-main{
+
+.feature-card-main {
     display: flex;
     flex-direction: column;
     grid-column-start: 1;
@@ -144,39 +177,129 @@ span {
     justify-content: center;
     height: 200px;
     color: #F8FAFC;
-}
-.feature-card{
+} */
+
+/* .feature-card {
     height: 400px;
     background-color: #F8FAFC;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.feature-card-content {
+    padding: 10px 7px;
+    padding: 15px;
+}
+
+.feature-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+} */
+
+.feature-section{
+    display: grid;
+    grid-template-columns: repeat(5,1fr);
+    gap: 20px;
+    padding: 50px 20px;
+}
+
+.feature-card-main{
+    grid-column: 1 / 6;
+    text-align: center;
+    color: #F8FAFC;
+    margin-bottom: 20px;
+}
+
+.feature-card{
+    background: #F8FAFC;
+    border-radius: 15px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.feature-card img{
+    width: 100%;
+    aspect-ratio: 16/10;
+    object-fit: cover;
 }
 
 .feature-card-content{
-    padding: 10px 7px;
+    padding: 20px;
+    flex: 1;
+}
+
+.feature-card-content h4{
+    margin-bottom: 10px;
+}
+
+.feature-card-content h5{
+    line-height: 1.5;
+    font-weight: 500;
 }
 
 /* Motivation section */
-.motivation-section{
+/* .motivation-section {
     display: grid;
-    grid-template-columns:  1fr 1fr;
+    grid-template-columns: 1fr 1fr;
     gap: 20px;
     justify-content: space-center;
     align-items: center;
     padding: 0 20px 50px 20px;
 }
-.motivation-column{
-    height: 700px;
-}
-.motivation-video{
-    text-align:center;
-}
-.motivation{
+
+.motivation-column {
+    min-height: 500px;
+} */
+
+/* .motivation-video video {
+    width: 100%;
+    max-width: 100%;
+    height: auto !important;
+} */
+
+/* .motivation {
     font-size: 100px;
     color: #F8FAFC;
     padding: 120px 0 0 0;
+    font-size: clamp(2rem, 6vw, 6rem);
+    color: #F8FAFC;
+    padding-top: 100px;
+} */
+
+.motivation-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    align-items: center;
+    padding: 50px 20px;
+}
+
+.motivation-column {
+    min-height: auto;
+    display: flex;
+    align-items: center;
+}
+
+.motivation {
+    font-size: clamp(2rem, 6vw, 5rem);
+    color: #F8FAFC;
+    padding: 0;
+    margin: 0;
+}
+
+.motivation-video video {
+    width: 100%;
+    height: auto;
+    max-height: 500px;
+    object-fit: contain;
 }
 
 /* Courses Section */
-.courses-section{
+.courses-section {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     column-gap: 20px;
@@ -185,7 +308,8 @@ span {
     padding: 50px 20px 100px 20px;
     background-color: #1E293B;
 }
-.courses-card-main{
+
+.courses-card-main {
     display: flex;
     flex-direction: column;
     grid-column-start: 1;
@@ -196,15 +320,17 @@ span {
     height: 200px;
     color: #F8FAFC;
 }
-.courses-card{
+
+.courses-card {
     height: auto;
     background-color: #F8FAFC;
 }
 
-.courses-card-content{
+.courses-card-content {
     padding: 10px 7px;
 }
-.courses-card-button{
+
+.courses-card-button {
     text-align: center;
     background-color: #F59E0B;
     padding: 5px 0;
@@ -213,7 +339,7 @@ span {
 
 
 /* Testimonial Section */
-.testimonial-section{
+.testimonial-section {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     column-gap: 20px;
@@ -221,7 +347,8 @@ span {
     align-items: center;
     padding: 50px 20px 130px 20px;
 }
-.testimonial-card-main{
+
+.testimonial-card-main {
     display: flex;
     flex-direction: column;
     grid-column-start: 1;
@@ -232,43 +359,52 @@ span {
     height: 200px;
     color: #F8FAFC;
 }
-.testimonial-card{
-    height: auto;
-    color: #F8FAFC;
+
+.testimonial-card {
     text-align: center;
 }
-.testimonial-card img{
-    border: 2px solid #F59E0B;
-    border-radius: 100%;
-    height: auto;
+
+.testimonial-card img {
     width: 150px;
+    height: 150px;
+    border: 2px solid #F59E0B;
+    border-radius: 50%;
+    object-fit: cover;
+    margin: 0 auto 20px;
+    display: block;
 }
-.review-stars{
+
+.review-stars {
     color: #FFD700;
     font-size: 17px;
 }
-.testimonial-card-content{
+
+.testimonial-card-content {
     display: flex;
     flex-direction: column;
     gap: 10px;
     padding: 0 35px;
+    color: #F8FAFC;
 }
+
 .role {
     color: gray;
 }
 
 /* Affiliations Section */
-.affiliations-section{
+.affiliations-section {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
     column-gap: 20px;
     justify-content: center;
     align-items: center;
     padding: 30px 20px;
-    height: 400px;
+    /* height: 400px; */
+    min-height: auto;
     background-color: #1E293B;
 }
-.affiliations-card-main{
+
+.affiliations-card-main {
     display: flex;
     flex-direction: column;
     grid-column-start: 1;
@@ -280,28 +416,189 @@ span {
     color: #F8FAFC;
 }
 
-.affiliations-card img{
+.affiliations-card img {
     width: 100%;
 }
 
 /* Footer Section */
 
-.footer-section{
+.footer-section {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
-    column-gap: 10px;
-    justify-content: center;
-    align-items: start;
-    padding: 30px 75px;
+    /* column-gap: 10px; */
+    /* justify-content: center; */
+    /* align-items: start; */
+    /* padding: 30px 75px; */
+    gap: 20px;
+    padding: 40px;
     color: #F8FAFC;
 }
-.footer-col{
+
+.footer-col {
     display: flex;
     flex-direction: column;
     row-gap: 10px;
     align-self: flex-start;
 }
 
+@media (max-width:992px) {
+
+    .hero-section {
+        grid-template-columns: 1fr;
+        text-align: center;
+        min-height: auto;
+        padding: 40px 0;
+    }
+
+    .hero-section-content {
+        align-items: center;
+    }
+
+    .hero-img img {
+        max-width: 300px;
+    }
+
+    .feature-section {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .courses-section {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .testimonial-section {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .affiliations-section {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .footer-section {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .motivation-section {
+        grid-template-columns: 1fr;
+    }
+
+    .motivation {
+        text-align: center;
+        padding: 40px 0;
+    }
+}
+
+@media (max-width:768px) {
+
+    .navbar {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 20px;
+    }
+
+    .menus {
+        gap: 15px;
+    }
+
+    .nav-buttons {
+        align-items: center;
+        gap: 10px;
+    }
+
+    .hero-section {
+        width: 100%;
+        padding: 20px;
+    }
+
+    .hero-section-content h1 {
+        line-height: 1.3;
+    }
+
+    .hero-section-content div {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .hero-img img {
+        display: none;
+    }
+
+    .feature-section,
+    .courses-section,
+    .testimonial-section,
+    .affiliations-section,
+    .footer-section {
+        grid-template-columns: 1fr;
+    }
+
+    .feature-card-main,
+    .courses-card-main,
+    .testimonial-card-main,
+    .affiliations-card-main {
+        grid-column: 1;
+    }
+
+    /* .motivation{
+        font-size:35px;
+        padding:20px 0;
+    } */
+
+    .testimonial-card-content {
+        padding: 0 10px;
+    }
+
+    .footer-section {
+        text-align: center;
+        padding: 20px;
+    }
+
+    button {
+        width: 100%;
+        max-width: 250px;
+        margin: auto;
+    }
+
+    .motivation-section {
+        grid-template-columns: 1fr;
+        padding: 30px 20px;
+    }
+
+    .motivation {
+        text-align: center;
+        font-size: 35px;
+    }
+
+    .motivation-video video {
+        max-height: 300px;
+    }
+}
 
 
+@media (max-width:480px) {
 
+    h1 {
+        font-size: 2rem;
+    }
+
+    h2 {
+        font-size: 1.5rem;
+    }
+
+    p {
+        font-size: 0.95rem;
+    }
+
+    .hero-img img {
+        max-width: 180px;
+    }
+
+    .testimonial-card img {
+        width: 120px;
+        height: 120px;
+    }
+
+    .motivation {
+        font-size: 28px;
+    }
+}
